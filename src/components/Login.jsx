@@ -1,13 +1,31 @@
-import React from "react";
+import axios from "axios";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     // Handle login logic here
     console.log("Email:", email);
     console.log("Password:", password);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/auth/login",
+        {
+          email,
+          password,
+        },
+        { withCredentials: true },
+      ); // Include credentials for cookie handling
+      navigate("/profile"); // Navigate to the profile page after successful login
+      console.log("Login response:", response.data);
+    } catch (error) {
+      console.error("Login error:", error);
+    }
   };
 
   return (
