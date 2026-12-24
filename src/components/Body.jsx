@@ -5,9 +5,9 @@ import { Outlet } from "react-router-dom";
 const Body = () => {
   return (
     <div>
-      <Navbar />
+      {/* <Navbar />
       <Outlet />
-      <Footer />
+      <Footer /> */}
     </div>
   );
 };
