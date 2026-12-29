@@ -3,13 +3,13 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { addUser } from "../store/userSlice";
+import { BASE_URL } from "../utils/constant";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
   const handleLogin = async () => {
     // Handle login logic here
     console.log("Email:", email);
@@ -17,7 +17,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/auth/login",
+        `${BASE_URL}/auth/login`,
         {
           email,
           password,
@@ -25,7 +25,7 @@ const Login = () => {
         { withCredentials: true },
       ); // Include credentials for cookie handling
       dispatch(addUser(response.data.user)); // Dispatch the user data to Redux store
-      navigate("/profile"); // Navigate to the profile page after successful login
+      navigate("/"); // Navigate to the profile page after successful login
       console.log("Login response:", response.data.user);
     } catch (error) {
       console.error("Login error:", error);
