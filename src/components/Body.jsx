@@ -8,20 +8,18 @@ import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../store/userSlice";
 
 const Body = () => {
-  const user = useSelector((state) => state.user);
+  const userData = useSelector((state) => state.user);
   const navigate = useNavigate();
-  console.log("User data from Redux store:", user);
   const dispatch = useDispatch();
   const fetchUser = async () => {
     try {
       const response = await axios.get(`${BASE_URL}/profile/view`, {
         withCredentials: true,
       });
-      console.log("User data:", response.data);
       dispatch(addUser(response.data.user)); // Dispatch the user data to Redux store
     } catch (error) {
       if (error.status === 401) {
-        navigate("/login"); // Navigate to the profile page if user data is available
+        navigate("/login"); // Navigate to the login page if user data is not available
       }
       console.error("Error fetching user data:", error);
     }
