@@ -8,6 +8,7 @@ import { BASE_URL } from "../utils/constant";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const handleLogin = async () => {
@@ -28,7 +29,11 @@ const Login = () => {
       navigate("/"); // Navigate to the profile page after successful login
       console.log("Login response:", response.data.user);
     } catch (error) {
-      console.error("Login error:", error);
+      const errorMessage =
+        error.response?.data?.message ||
+        "Something went wrong. Please try again.";
+
+      setError(errorMessage);
     }
   };
 
@@ -54,6 +59,7 @@ const Login = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+        <p className="text-error">{error}</p>
 
         <button className="btn btn-neutral mt-4" onClick={handleLogin}>
           Login

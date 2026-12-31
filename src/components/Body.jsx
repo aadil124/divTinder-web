@@ -26,7 +26,9 @@ const Body = () => {
   };
 
   useEffect(() => {
-    fetchUser();
+    if (userData) {
+      fetchUser();
+    }
   }, []);
   return (
     <div>

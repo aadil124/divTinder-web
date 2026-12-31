@@ -1,21 +1,34 @@
 import { useDispatch, useSelector } from "react-redux";
 import { removeUser } from "../store/userSlice";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { BASE_URL } from "../utils/constant";
+import axios from "axios";
 
 const Navbar = () => {
   const user = useSelector((state) => state.user); // Access user data from Redux store
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const handleLogout = () => {
-    // Implement logout logic here
-    dispatch(removeUser()); // Dispatch the removeUser action to clear user data from Redux store
-    navigate("/login"); // Navigate to the login page after logout
+  const handleLogout = async () => {
+    try {
+      await axios.post(
+        `${BASE_URL}/auth/logout`,
+        {},
+        { withCredentials: true },
+      );
+
+      dispatch(removeUser());
+      navigate("/login");
+    } catch (error) {
+      console.error("Error logging out:", error);
+    }
   };
   return (
     <div className="navbar bg-neutral shadow-sm">
       <div className="flex-1">
-        <a className="btn btn-white text-xl">daisyUI</a>
+        <Link className="btn btn-white text-xl" to="/">
+          daisyUI
+        </Link>
       </div>
 
       {user && (
@@ -44,16 +57,18 @@ const Navbar = () => {
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
               <li>
-                <a className="justify-between">
+                <Link to="/profile" className="justify-between">
                   Profile
                   <span className="badge">New</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a>Settings</a>
+                <Link to="/settings">Settings</Link>
               </li>
               <li>
-                <a onClick={handleLogout}>Logout</a>
+                <Link to="/login" onClick={handleLogout}>
+                  Logout
+                </Link>
               </li>
             </ul>
           </div>
