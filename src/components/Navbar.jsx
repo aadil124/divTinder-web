@@ -27,7 +27,7 @@ const Navbar = () => {
     <div className="navbar bg-neutral shadow-sm">
       <div className="flex-1">
         <Link className="btn btn-white text-xl" to="/">
-          daisyUI
+          DevTinder
         </Link>
       </div>
 
